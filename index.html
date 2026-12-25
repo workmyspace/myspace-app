@@ -560,7 +560,7 @@
               <li>No auto-renewal</li>
             </ul>
           </div>
-          <button class="btn btn-secondary btn-full buy-btn" data-plan="day1" data-amount="1000" data-label="1 Day Pass">
+          <button class="btn btn-secondary btn-full buy-btn" data-plan="day_1" data-amount="1000" data-label="1 Day Pass">
             Buy 1 Day Pass — ₹10
           </button>
         </div>
@@ -578,7 +578,7 @@
               <li>No auto-renewal</li>
             </ul>
           </div>
-          <button class="btn btn-primary btn-full buy-btn" data-plan="day7" data-amount="6000" data-label="7 Days Pass">
+          <button class="btn btn-primary btn-full buy-btn" data-plan="day_7" data-amount="6000" data-label="7 Days Pass">
             Buy 7 Days Pass — ₹60
           </button>
         </div>
@@ -595,7 +595,7 @@
               <li>No auto-renewal</li>
             </ul>
           </div>
-          <button class="btn btn-secondary btn-full buy-btn" data-plan="month1" data-amount="24900" data-label="1 Month Pass">
+          <button class="btn btn-secondary btn-full buy-btn" data-plan="day_30" data-amount="24900" data-label="1 Month Pass">
             Buy 1 Month Pass — ₹249
           </button>
         </div>
@@ -828,7 +828,8 @@
           });
 
           if (!res.ok) {
-            throw new Error("Could not create order on server.");
+            const errBody = await res.text().catch(() => "");
+            throw new Error(errBody || `Could not create order on server (${res.status}).`);
           }
 
           const order = await res.json();
