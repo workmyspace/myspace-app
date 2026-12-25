@@ -153,4 +153,756 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--lavender-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--lavender-soft);
+      text-decoration: none;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--lavender-border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    /* Auth & Account Card */
+    .account-box {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-active {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .pill-inactive {
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .reviewer-toggle {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+    }
+
+    .reviewer-form {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--lavender-border);
+      display: none;
+    }
+
+    .reviewer-form.open {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--lavender-border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      word-break: break-word;
+    }
+
+    .alert-error {
+      display: block;
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    .alert-success {
+      display: block;
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.popular {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #ffffff 0%, #f9f6ff 100%);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .plan-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .plan-price span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin: 20px 0 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .plan-features li {
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--green-text);
+      font-weight: 800;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--lavender-border);
+      margin-top: 48px;
+      padding: 36px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .footer-col li {
+      margin-bottom: 6px;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--lavender-border);
+      padding-top: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        My Space
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#account">Account</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <span class="badge">Digital Subscription Utility for Android Drivers</span>
+      <h1>Filter Trips Faster. Drive Smarter With My Space.</h1>
+      <p>
+        My Space is an independent Android productivity utility that helps auto-rickshaw and gig drivers configure fare rules, destination area groups, and per-platform preferences in one simple dashboard.
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-primary">View Subscription Plans</a>
+        <a href="#account" class="btn btn-secondary">Sign In to Manage Pass</a>
+      </div>
+    </section>
+
+    <!-- Account & Auth -->
+    <section id="account" class="container">
+      <div class="card account-box" style="text-align:center;">
+        <h2 style="font-size:1.3rem; margin-bottom:8px;">Driver Account &amp; Pass Status</h2>
+        <p style="font-size:0.92rem; color:var(--muted); margin-bottom:18px;">
+          Sign in with the same account used in the My Space app to purchase or verify your active subscription.
+        </p>
+
+        <!-- Signed Out View -->
+        <div id="signedOutView">
+          <button id="googleSignInBtn" class="btn btn-primary btn-full">
+            Continue with Google
+          </button>
+
+          <button id="toggleReviewerBtn" type="button" class="reviewer-toggle">
+            Sign in with Email &amp; Password (Reviewer / Test Login)
+          </button>
+
+          <form id="emailLoginForm" class="reviewer-form">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" placeholder="reviewer@workmyspace.in" required />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn btn-secondary btn-full">Sign In with Email</button>
+          </form>
+        </div>
+
+        <!-- Signed In View -->
+        <div id="signedInView" style="display:none; text-align:left;">
+          <div class="status-row">
+            <div>
+              <div style="font-size:0.82rem; color:var(--muted);">Signed in as</div>
+              <div id="userEmail" style="font-weight:600; word-break:break-all;"></div>
+            </div>
+            <span id="planStatusPill" class="pill pill-inactive">INACTIVE</span>
+          </div>
+          <div style="background:var(--lavender-soft); padding:12px 14px; border-radius:12px; font-size:0.9rem; margin-bottom:14px;">
+            <div><strong>Current Plan:</strong> <span id="currentPlanText">No active pass</span></div>
+            <div><strong>Valid Until:</strong> <span id="expiresAtText">—</span></div>
+          </div>
+          <button id="signOutBtn" class="btn btn-secondary btn-full">Sign Out</button>
+        </div>
+
+        <div id="authMessage" class="alert"></div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container">
+      <h2 class="section-title">Simple, Transparent Pricing (INR)</h2>
+      <p class="section-sub">
+        All prices are inclusive of applicable charges. Digital passes activate immediately on your signed-in account after successful payment confirmation.
+      </p>
+
+      <div class="pricing-grid">
+        <!-- 1 Day Plan -->
+        <div class="card plan-card">
+          <div>
+            <div class="plan-name">1 Day Pass</div>
+            <div class="plan-price">₹10 <span>/ 24 hours</span></div>
+            <ul class="plan-features">
+              <li>Full access to fare &amp; area filters</li>
+              <li>Per-platform ON/OFF service toggles</li>
+              <li>Local activity logging support</li>
+              <li>No auto-renewal</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-full buy-btn" data-plan="day_1" data-amount="1000" data-label="1 Day Pass">
+            Buy 1 Day Pass — ₹10
+          </button>
+        </div>
+
+        <!-- 7 Days Plan -->
+        <div class="card plan-card popular">
+          <span class="popular-tag">Most Popular</span>
+          <div>
+            <div class="plan-name">7 Days Pass</div>
+            <div class="plan-price">₹60 <span>/ 7 days</span></div>
+            <ul class="plan-features">
+              <li>Everything in 1 Day Pass</li>
+              <li>Save ₹10 compared to daily passes</li>
+              <li>Grouped destination area management</li>
+              <li>No auto-renewal</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary btn-full buy-btn" data-plan="day_7" data-amount="6000" data-label="7 Days Pass">
+            Buy 7 Days Pass — ₹60
+          </button>
+        </div>
+
+        <!-- 1 Month Plan -->
+        <div class="card plan-card">
+          <div>
+            <div class="plan-name">1 Month Pass</div>
+            <div class="plan-price">₹249 <span>/ 30 days</span></div>
+            <ul class="plan-features">
+              <li>Everything in 7 Days Pass</li>
+              <li>Best value for full-time drivers</li>
+              <li>Priority email support</li>
+              <li>No auto-renewal</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-full buy-btn" data-plan="day_30" data-amount="24900" data-label="1 Month Pass">
+            Buy 1 Month Pass — ₹249
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="container">
+      <h2 class="section-title">Why Drivers Use My Space</h2>
+      <p class="section-sub">
+        Built with a clean, battery-friendly interface designed for everyday shifts.
+      </p>
+      <div class="features-grid">
+        <div class="card feature-card">
+          <h3>Custom Fare Rules</h3>
+          <p>Set your preferred minimum and maximum fare thresholds for each ride platform independently.</p>
+        </div>
+        <div class="card feature-card">
+          <h3>Grouped Area Filtering</h3>
+          <p>Organize your favorite drop locations into manageable area groups and switch them on or off anytime.</p>
+        </div>
+        <div class="card feature-card">
+          <h3>Battery-Friendly UI</h3>
+          <p>Simple rounded cards with clear green/red status toggles—no unnecessary sound or vibration alerts.</p>
+        </div>
+        <div class="card feature-card">
+          <h3>Secure Web Checkout</h3>
+          <p>Payments are processed securely through Razorpay. My Space never stores your card, UPI, or banking details.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>My Space</h4>
+          <p style="font-size:0.88rem; color:var(--muted);">
+            Independent Android productivity utility for drivers.<br />
+            Not affiliated with or endorsed by Rapido, Uber, Ola, or Porter.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#pricing">Pricing Details</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Policies</h4>
+          <ul>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="refund.html">Cancellation &amp; Refund Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <p style="font-size:0.88rem; color:var(--muted);">
+            Email: <a href="mailto:workmyspace8@gmail.com">workmyspace8@gmail.com</a><br />
+            Location: Chennai, Tamil Nadu, India
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 My Space. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase Modular SDK (v10 CDN) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDPlbDXqo3LTXoiwC-uWKWCiTTWoftVqUI",
+      authDomain: "my-space-4ff59.firebaseapp.com",
+      projectId: "my-space-4ff59",
+      storageBucket: "my-space-4ff59.firebasestorage.app",
+      messagingSenderId: "468182744133",
+      appId: "1:468182744133:web:22f57e23c97f782423372c",
+      measurementId: "G-KX191JWZJV"
+    };
+
+    const RAZORPAY_KEY_ID = "rzp_test_UFAaGEIWUnhHwq";
+    const WORKER_BASE_URL = "https://myspace-pay.jamalmohideen786.workers.dev";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    const signedOutView = document.getElementById("signedOutView");
+    const signedInView = document.getElementById("signedInView");
+    const userEmailEl = document.getElementById("userEmail");
+    const planStatusPill = document.getElementById("planStatusPill");
+    const currentPlanText = document.getElementById("currentPlanText");
+    const expiresAtText = document.getElementById("expiresAtText");
+    const authMessage = document.getElementById("authMessage");
+    const toggleReviewerBtn = document.getElementById("toggleReviewerBtn");
+    const emailLoginForm = document.getElementById("emailLoginForm");
+
+    let currentUser = null;
+
+    function showMessage(text, type = "success") {
+      authMessage.textContent = text;
+      authMessage.className = `alert ${type === "error" ? "alert-error" : "alert-success"}`;
+    }
+
+    function clearMessage() {
+      authMessage.className = "alert";
+      authMessage.textContent = "";
+    }
+
+    async function loadUserEntitlement(uid) {
+      try {
+        const snap = await getDoc(doc(db, "users", uid));
+        if (!snap.exists()) {
+          planStatusPill.textContent = "INACTIVE";
+          planStatusPill.className = "pill pill-inactive";
+          currentPlanText.textContent = "No active pass";
+          expiresAtText.textContent = "—";
+          return;
+        }
+
+        const data = snap.data();
+        const rawExpiry = data.sub_expiry ?? data.expiresAt ?? null;
+
+        let expiresAt = null;
+        if (rawExpiry) {
+          if (typeof rawExpiry.toDate === "function") {
+            expiresAt = rawExpiry.toDate();
+          } else if (typeof rawExpiry === "number") {
+            // Handle both Unix seconds and milliseconds
+            expiresAt = new Date(rawExpiry < 1e12 ? rawExpiry * 1000 : rawExpiry);
+          } else {
+            expiresAt = new Date(rawExpiry);
+          }
+        }
+
+        const hasValidFutureExpiry = expiresAt && !Number.isNaN(expiresAt.getTime()) && expiresAt > new Date();
+        const isActive = hasValidFutureExpiry || (data.status === "active" && (!expiresAt || expiresAt > new Date()));
+
+        planStatusPill.textContent = isActive ? "ACTIVE" : "INACTIVE";
+        planStatusPill.className = `pill ${isActive ? "pill-active" : "pill-inactive"}`;
+        currentPlanText.textContent =
+          data.plan_label || data.plan || data.plan_id || (isActive ? "Active Pass" : "No active pass");
+        expiresAtText.textContent = expiresAt ? expiresAt.toLocaleString("en-IN") : "—";
+      } catch (err) {
+        console.warn("Could not read entitlement:", err);
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        signedOutView.style.display = "none";
+        signedInView.style.display = "block";
+        userEmailEl.textContent = user.email || user.uid;
+        await loadUserEntitlement(user.uid);
+      } else {
+        signedOutView.style.display = "block";
+        signedInView.style.display = "none";
+      }
+    });
+
+    // Google Sign-In
+    document.getElementById("googleSignInBtn").addEventListener("click", async () => {
+      clearMessage();
+      try {
+        await signInWithPopup(auth, googleProvider);
+        showMessage("Signed in successfully.");
+      } catch (err) {
+        showMessage(err.message || "Google sign-in failed.", "error");
+      }
+    });
+
+    // Toggle Reviewer Email Form
+    toggleReviewerBtn.addEventListener("click", () => {
+      emailLoginForm.classList.toggle("open");
+    });
+
+    // Email/Password Sign-In
+    emailLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMessage();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        showMessage("Signed in successfully.");
+      } catch (err) {
+        showMessage(err.message || "Invalid email or password.", "error");
+      }
+    });
+
+    // Sign Out
+    document.getElementById("signOutBtn").addEventListener("click", async () => {
+      clearMessage();
+      await signOut(auth);
+    });
+
+    // Razorpay Checkout Trigger
+    document.querySelectorAll(".buy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        clearMessage();
+        if (!currentUser) {
+          document.getElementById("account").scrollIntoView({ behavior: "smooth" });
+          showMessage("Please sign in first to buy a pass.", "error");
+          return;
+        }
+
+        const planId = btn.dataset.plan;
+        const amountPaise = Number(btn.dataset.amount);
+        const planLabel = btn.dataset.label;
+
+        try {
+          const idToken = await currentUser.getIdToken();
+          const res = await fetch(`${WORKER_BASE_URL}/create-order`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${idToken}`
+            },
+            body: JSON.stringify({
+              planId,
+              uid: currentUser.uid,
+              email: currentUser.email
+            })
+          });
+
+          if (!res.ok) {
+            const errBody = await res.text().catch(() => "");
+            throw new Error(errBody || `Could not create order on server (${res.status}).`);
+          }
+
+          const order = await res.json();
+
+          const options = {
+            key: RAZORPAY_KEY_ID,
+            amount: order.amount || amountPaise,
+            currency: order.currency || "INR",
+            name: "My Space",
+            description: planLabel,
+            order_id: order.id || order.orderId,
+            prefill: {
+              email: currentUser.email || ""
+            },
+            theme: {
+              color: "#5b3cc4"
+            },
+            handler: async function (response) {
+              try {
+                const verifyRes = await fetch(`${WORKER_BASE_URL}/verify-payment`, {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${idToken}`
+                  },
+                  body: JSON.stringify({
+                    ...response,
+                    planId,
+                    uid: currentUser.uid
+                  })
+                });
+                const verifyBody = await verifyRes.text();
+                if (verifyRes.ok) {
+                  showMessage(`${planLabel} activated successfully!`);
+                  await loadUserEntitlement(currentUser.uid);
+                } else {
+                  console.error("verify-payment failed:", verifyRes.status, verifyBody);
+                  showMessage(`Verify failed (${verifyRes.status}): ${verifyBody || "Empty response"}`, "error");
+                }
+              } catch (err) {
+                console.error("verify-payment error:", err);
+                showMessage(`Verify request error: ${err.message}`, "error");
+              }
+            }
+          };
+
+          const rzp = new Razorpay(options);
+          rzp.on("payment.failed", function (resp) {
+            showMessage(resp.error?.description || "Payment failed. Please try again.", "error");
+          });
+          rzp.open();
+        } catch (err) {
+          showMessage(err.message || "Unable to start checkout right now.", "error");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
