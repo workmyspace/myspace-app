@@ -727,27 +727,43 @@
     }
 
     async function loadUserEntitlement(uid) {
-      try {
-        const snap = await getDoc(doc(db, "users", uid));
-        if (!snap.exists()) {
-          planStatusPill.textContent = "INACTIVE";
-          planStatusPill.className = "pill pill-inactive";
-          currentPlanText.textContent = "No active pass";
-          expiresAtText.textContent = "—";
-          return;
-        }
-        const data = snap.data();
-        const expiresAt = data.expiresAt ? (data.expiresAt.toDate ? data.expiresAt.toDate() : new Date(data.expiresAt)) : null;
-        const isActive = data.status === "active" && (!expiresAt || expiresAt > new Date());
+  try {
+    const snap = await getDoc(doc(db, "users", uid));
+    if (!snap.exists()) {
+      planStatusPill.textContent = "INACTIVE";
+      planStatusPill.className = "pill pill-inactive";
+      currentPlanText.textContent = "No active pass";
+      expiresAtText.textContent = "—";
+      return;
+    }
 
-        planStatusPill.textContent = isActive ? "ACTIVE" : "INACTIVE";
-        planStatusPill.className = `pill ${isActive ? "pill-active" : "pill-inactive"}`;
-        currentPlanText.textContent = data.plan || (isActive ? "Active Pass" : "No active pass");
-        expiresAtText.textContent = expiresAt ? expiresAt.toLocaleString("en-IN") : "—";
-      } catch (err) {
-        console.warn("Could not read entitlement:", err);
+    const data = snap.data();
+    const rawExpiry = data.sub_expiry ?? data.expiresAt ?? null;
+
+    let expiresAt = null;
+    if (rawExpiry) {
+      if (typeof rawExpiry.toDate === "function") {
+        expiresAt = rawExpiry.toDate();
+      } else if (typeof rawExpiry === "number") {
+        // Handle both Unix seconds and milliseconds
+        expiresAt = new Date(rawExpiry < 1e12 ? rawExpiry * 1000 : rawExpiry);
+      } else {
+        expiresAt = new Date(rawExpiry);
       }
     }
+
+    const hasValidFutureExpiry = expiresAt && !Number.isNaN(expiresAt.getTime()) && expiresAt > new Date();
+    const isActive = hasValidFutureExpiry || (data.status === "active" && (!expiresAt || expiresAt > new Date()));
+
+    planStatusPill.textContent = isActive ? "ACTIVE" : "INACTIVE";
+    planStatusPill.className = `pill ${isActive ? "pill-active" : "pill-inactive"}`;
+    currentPlanText.textContent =
+      data.plan_label || data.plan || data.plan_id || (isActive ? "Active Pass" : "No active pass");
+    expiresAtText.textContent = expiresAt ? expiresAt.toLocaleString("en-IN") : "—";
+  } catch (err) {
+    console.warn("Could not read entitlement:", err);
+  }
+}
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
