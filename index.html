@@ -864,30 +864,32 @@
               color: "#5b3cc4"
             },
             handler: async function (response) {
-              try {
-                const verifyRes = await fetch(`${WORKER_BASE_URL}/verify-payment`, {
-                  method: "POST",
-                  headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${idToken}`
-                  },
-                  body: JSON.stringify({
-                    ...response,
-                    planId,
-                    uid: currentUser.uid
-                  })
-                });
-                if (verifyRes.ok) {
-                  showMessage(`${planLabel} activated successfully!`);
-                  await loadUserEntitlement(currentUser.uid);
-                } else {
-                  showMessage("Payment received, awaiting server verification.", "success");
-                }
-              } catch {
-                showMessage("Payment completed. Refreshing status...", "success");
-              }
-            }
-          };
+  try {
+    const verifyRes = await fetch(`${WORKER_BASE_URL}/verify-payment`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${idToken}`
+      },
+      body: JSON.stringify({
+        ...response,
+        planId,
+        uid: currentUser.uid
+      })
+    });
+    const verifyBody = await verifyRes.text();
+    if (verifyRes.ok) {
+      showMessage(`${planLabel} activated successfully!`);
+      await loadUserEntitlement(currentUser.uid);
+    } else {
+      console.error("verify-payment failed:", verifyRes.status, verifyBody);
+      showMessage(`Verify failed (${verifyRes.status}): ${verifyBody || "Empty response"}`, "error");
+    }
+  } catch (err) {
+    console.error("verify-payment error:", err);
+    showMessage(`Verify request error: ${err.message}`, "error");
+  }
+}
 
           const rzp = new Razorpay(options);
           rzp.on("payment.failed", function (resp) {
