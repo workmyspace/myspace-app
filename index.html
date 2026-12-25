@@ -256,49 +256,6 @@
       color: var(--red-text);
     }
 
-    .reviewer-toggle {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      cursor: pointer;
-      text-decoration: underline;
-      background: none;
-      border: none;
-    }
-
-    .reviewer-form {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--lavender-border);
-      display: none;
-    }
-
-    .reviewer-form.open {
-      display: block;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--lavender-border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-
     .alert {
       margin-top: 12px;
       padding: 10px 14px;
@@ -495,7 +452,7 @@
       <div class="card account-box" style="text-align:center;">
         <h2 style="font-size:1.3rem; margin-bottom:8px;">Driver Account &amp; Pass Status</h2>
         <p style="font-size:0.92rem; color:var(--muted); margin-bottom:18px;">
-          Sign in with the same account used in the My Space app to purchase or verify your active subscription.
+          Sign in with the same Google account used in the My Space app to purchase or verify your active subscription.
         </p>
 
         <!-- Signed Out View -->
@@ -503,22 +460,6 @@
           <button id="googleSignInBtn" class="btn btn-primary btn-full">
             Continue with Google
           </button>
-
-          <button id="toggleReviewerBtn" type="button" class="reviewer-toggle">
-            Sign in with Email &amp; Password (Reviewer / Test Login)
-          </button>
-
-          <form id="emailLoginForm" class="reviewer-form">
-            <div class="form-group">
-              <label for="loginEmail">Email Address</label>
-              <input type="email" id="loginEmail" placeholder="reviewer@workmyspace.in" required />
-            </div>
-            <div class="form-group">
-              <label for="loginPassword">Password</label>
-              <input type="password" id="loginPassword" placeholder="Enter password" required />
-            </div>
-            <button type="submit" class="btn btn-secondary btn-full">Sign In with Email</button>
-          </form>
         </div>
 
         <!-- Signed In View -->
@@ -677,7 +618,6 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
-      signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -697,6 +637,7 @@
       measurementId: "G-KX191JWZJV"
     };
 
+    // Replace with your live Razorpay Key ID (rzp_live_...) before publishing
     const RAZORPAY_KEY_ID = "rzp_test_UFAaGEIWUnhHwq";
     const WORKER_BASE_URL = "https://myspace-pay.jamalmohideen786.workers.dev";
 
@@ -712,8 +653,6 @@
     const currentPlanText = document.getElementById("currentPlanText");
     const expiresAtText = document.getElementById("expiresAtText");
     const authMessage = document.getElementById("authMessage");
-    const toggleReviewerBtn = document.getElementById("toggleReviewerBtn");
-    const emailLoginForm = document.getElementById("emailLoginForm");
 
     let currentUser = null;
 
@@ -787,25 +726,6 @@
         showMessage("Signed in successfully.");
       } catch (err) {
         showMessage(err.message || "Google sign-in failed.", "error");
-      }
-    });
-
-    // Toggle Reviewer Email Form
-    toggleReviewerBtn.addEventListener("click", () => {
-      emailLoginForm.classList.toggle("open");
-    });
-
-    // Email/Password Sign-In
-    emailLoginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearMessage();
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        showMessage("Signed in successfully.");
-      } catch (err) {
-        showMessage(err.message || "Invalid email or password.", "error");
       }
     });
 
